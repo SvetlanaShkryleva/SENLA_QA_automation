@@ -1,0 +1,26 @@
+version: '3'
+services:
+  selenoid:
+    image: aerokube/selenoid:1.11.3
+    ports:
+      - "4444:4444"
+    volumes:
+      - "./browser.json:/etc/selenoid/browsers.json"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      - "./video:/opt/selenoid/video"
+    command:
+      - "-conf"
+      - "/etc/selenoid/browsers.json"
+      - "-container-network"
+      - "selenoid_default"
+    environment:
+      - DOCKER_API_VERSION=1.44
+      - OVERRIDE_VIDEO_OUTPUT_DIR=D:/Senla AQA Module 1-5/SenlaJava/selenoid/video
+
+  selenoid-ui:
+    image: "aerokube/selenoid-ui:latest-release"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - selenoid
+    command: ["--selenoid-uri", "http://selenoid:4444"]
